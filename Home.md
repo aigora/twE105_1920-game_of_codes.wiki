@@ -1,7 +1,7 @@
 Bienvenidos a la wiki de twE105_1920-game_of_codes!
 
 * # Explicación general del trabajo
-En este trabajo realizamos un programa que permite entretener al usuario con distintos juegos, entre algunos de los juegos  podemos encontrar Adivina el numero, 3 en raya, Héroes , Preguntados y buscaminas. 
+En este trabajo realizamos un programa que permite entretener al usuario con distintos juegos, entre algunos de los juegos  podemos encontrar Adivina el numero, 3 en raya, Héroes , Preguntados y buscaminas. El trabajo se compone de tres librerias, main.c , GameOfCodes.c y GameOfCode.h. Todas se encuentran en un proyecto llamado Game_Of _Codes.
 
 * # Las funcionalidades de este programa.
 ##    1. Menú:
@@ -35,3 +35,7 @@ Si es seleccionada esta opción, debe de seguir las instrucciones que le da el p
 
  ##     3. Cierre:
 Esta opción le permite cerrar el programa al usuario , esta opción solo se encuentra en el menú principal del programa.
+
+
+
+# Tutorial
