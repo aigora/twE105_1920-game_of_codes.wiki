@@ -43,7 +43,7 @@ Esta opción le permite cerrar el programa al usuario , esta opción solo se enc
 
 
 
-# Tutorial
+* # Tutorial
 
 Introducción de los datos:
 
@@ -64,4 +64,166 @@ Menú:
 
 En este juego el programa te pedirá introducir 5 números del los cuales el seleccionará  1 de ellos y tenddras 2 intentos para adivinarlo.
 
+![](https://github.com/aigora/twE105_1920-game_of_codes/blob/master/Images/Captura%20de%20pantalla%20(5).png)
+
+3. Héroes:
+
+En este juego debes de seleccionar al personaje que deseas y seguir las instrucciones del juego al pie de la letra.
+
+![](https://github.com/aigora/twE105_1920-game_of_codes/blob/master/Images/Captura%20de%20pantalla%20(7).png)
+![](https://github.com/aigora/twE105_1920-game_of_codes/blob/master/Images/Captura%20de%20pantalla%20(6).png)
  
+4. Preguntados:
+
+En este juego le saldrá un tema aleatorio, debe responder correctamente sino es así pierde.
+
+![](https://github.com/aigora/twE105_1920-game_of_codes/blob/master/Images/Captura%20de%20pantalla%20(8).png)
+![](https://github.com/aigora/twE105_1920-game_of_codes/blob/master/Images/Captura%20de%20pantalla%20(9).png)
+
+5. Buscaminas:
+
+Debe seguir las instrucciones dadas.
+
+![](https://github.com/aigora/twE105_1920-game_of_codes/blob/master/Images/Captura%20de%20pantalla%20(10).png)
+![](https://github.com/aigora/twE105_1920-game_of_codes/blob/master/Images/Captura%20de%20pantalla%20(11).png)
+
+* # Funciones utilizadas
+En este programa se han implementado un gran número de fuciones, de las cuales se explicaran las mas importantes que son:
+
+### 1. Presentación:
+
+La función `void presentacion()` introduce al encargado de la sala y permite que puedas introducir cuantos juegan y que introduzcas la información necesaria, anexo se coloca un pequeño segmento de esta función
+```
+	printf("Muy buenas !!! Soy el encargado de la gran sala de recreativos GAME OF CODES.\
+	       \nMi nombre es Stark. Antes de empezar, necesito que introduzca algunos datos personales.\n");
+	
+	for (i=0; i<Max_Usuarios; i++)
+	usuario[i] = aux + i;
+	
+	printf ("Cuantas personas vais a jugar?\n");
+	scanf ("%i", &Num_Usuarios);
+	
+	for (i=0; i<Num_Usuarios; i++)
+	{
+		printf ("Introduzca el nombre del usuario %i:  ", i+1);
+		fflush(stdout);
+		scanf ("%s", usuario[i]->nombre);
+		fprintf (u, "Nombre del usuario %i: %s\n", i+1, usuario[i]->nombre);
+		
+		printf ("Introduzca los apellidos del usuario %i:  ", i+1);
+		fflush(stdout);
+		scanf (" %[^\n]", usuario[i]->apellidos);
+		fprintf (u, "Apellidos del usuario %i: %s\n", i+1, usuario[i]->apellidos);
+		
+		printf ("Introduzca la edad del usuario %i:  ", i+1);
+		fflush(stdout);
+		scanf ("%d", &usuario[i]->edad);
+		fprintf (u, "Edad del usuario %i: %d\n", i+1, usuario[i]->edad);
+		
+		printf ("Introduzca el sexo del usuario %i:  ", i+1);
+		fflush(stdout);
+		scanf ("%s", usuario[i]->sexo);
+		fprintf (u, "Sexo del usuario %i: %s\n", i+1, usuario[i]->sexo);
+		printf("\n");
+	}
+```
+
+2. Modo facil:
+La función `void modoFacil()` al ser seleccionada la opción modo facil en el buscaminas, se hace la llamada a esta función. lo que haces es un buscaminas de menor dificultad, anexo se coloca un pequeño segmento de esta función.
+
+```
+	int i, j;
+	int t;
+	int v1[2], v2[2], v3[2], v4[2], v5[2], v6[2];
+	int tablero[6][6]; //tablero de minas
+	int tJug[6][6]; //tablero que ve el jugador
+	int jx, jy; //variables que recogen la posicion donde se mueve el jugador
+	int result;
+	char m; //identifica minas
+	int nIntentos=0; //contabiliza los intentos
+	
+	printf("Has elegido modo facil, por lo que tu tablero(6x6)es este:...\n");
+	
+	//Este bucle permite crear el tablero inicial(8x8)
+	for(i=0; i<6; i++)
+	{
+		for(j=0; j<6; j++)
+		{
+			tablero[i][j]=0;
+			printf("/ ");
+				if(j==5)
+					printf("\n");
+		}
+	}
+	printf("Recuerda de tienes 6 minas que evitar... que empiece el juego!!\n");
+	sleep(2);
+	//Se crea aqui el tablero que vera el jugador(sin las minas)
+	for(i=0; i<6; i++)
+	{
+		for(j=0; j<6; j++)
+		{
+			tJug[i][j]=0;
+		}
+	}
+	//se generan numeros aleatorios para las posiciones de las minas, en vectores
+	srand(time(NULL)); //genera posiciones aleatorias para los valores 'x' e 'y' de cada mina
+	v1[0]=rand()%6;
+	v1[1]=rand()%6;
+	
+	//permite asegurarse de que las minas no esten en la misma posicion
+	//reescribe el vector v2, hasta que su componente 'x' o 'y' sea distinta a la del vector 1
+	do{
+		v2[0]=rand()%6;
+		v2[1]=rand()%6;
+	}while(v2[0]==v1[0] && v2[1]==v1[1]);
+	
+	//reescribe el vector v3, hasta que sus componente 'x' o 'y' sean distintas a las del vector 1 y 2
+	do{
+		v3[0]=rand()%6;
+		v3[1]=rand()%6;
+	}while((v3[0]==v1[0] && v3[1]==v1[1]) || (v3[0]==v2[0] && v3[1]==v2[1]));
+	
+	//reescribe el vector v4, hasta que sus componente 'x' o 'y' sean distintas a las del vector 1, 2 y 3
+	do{
+		v4[0]=rand()%6;
+		v4[1]=rand()%6;
+	}while((v4[0]==v1[0] && v4[1]==v1[1]) || (v4[0]==v2[0] && v4[1]==v2[1]) || (v4[0]==v3[0] && v4[1]==v3[1]));
+	
+	//reescribe el vector v5, hasta que sus componente 'x' o 'y' sean distintas a las del vector 1, 2, 3 y 4
+	do{
+		v5[0]=rand()%6;
+		v5[1]=rand()%6;
+	}while((v5[0]==v1[0] && v5[1]==v1[1]) || (v5[0]==v2[0] && v5[1]==v2[1]) || (v5[0]==v3[0] && v5[1]==v3[1]) || (v5[0]==v4[0] && v5[1]==v4[1]));
+	
+	//reescribe el vector v6, hasta que sus componente 'x' o 'y' sean distintas a las del vector 1, 2, 3, 4 y 5
+	do{
+		v6[0]=rand()%6;
+		v6[1]=rand()%6;
+	}while((v6[0]==v1[0] && v6[1]==v1[1]) || (v6[0]==v2[0] && v6[1]==v2[1]) || (v6[0]==v3[0] && v6[1]==v3[1]) || (v6[0]==v4[0] && v6[1]==v4[1]) || (v6[0]==v5[0] && v6[1]==v5[1]));
+	
+	//x1 = rand()%8;
+    //y1 = rand()%8; ... asi hasta 12 posiciones, 6 vectores
+    
+    tablero[v1[0]][v1[1]] = 9; //Se inicializa un 'flag' para las minas
+    tablero[v2[0]][v2[1]] = 9;
+    tablero[v3[0]][v3[1]] = 9;
+    tablero[v4[0]][v4[1]] = 9;
+    tablero[v5[0]][v5[1]] = 9;
+    tablero[v6[0]][v6[1]] = 9;
+```
+
+* # Ficheros
+
+En este programa solo se utilizó un fichero, el cual es:
+
+### "Usuario.txt"
+
+Este fichero almacena información como : Cuantas personas juegan, sus nombre y apellidos, su edad y su sexo, además guarda los datos seleccionados en el juego de adivina el numero
+
+```
+FILE *u;
+	datos aux[Max_Usuarios];
+	datos *usuario[Max_Usuarios];
+	int i, Num_Usuarios;
+	u = fopen ("Usuario.txt", "a");
+```
