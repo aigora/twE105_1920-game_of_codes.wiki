@@ -92,8 +92,16 @@ En este programa se han implementado un gran número de funciones, de las cuales
 
 ### 1. Presentación:
 
-La función `void presentacion()` introduce al encargado de la sala y permite que puedas introducir cuantos juegan y que introduzcas la información necesaria, anexo se coloca un pequeño segmento de esta función
+La función `void presentacion()` introduce al encargado de la sala y permite que puedas introducir cuantos juegan y que introduzcas la información necesaria, anexo se coloca un pequeño segmento de esta función. Para esto se usa un vector de estructuras.
 ```
+	FILE *u;
+	datos aux[Max_Usuarios];
+	datos *usuario[Max_Usuarios];
+	int i, Num_Usuarios;
+	u = fopen ("Usuario.txt", "a");
+	if (u==NULL){
+		printf ("No se ha podido abrir el archivo.\n");
+	}
 	printf("Muy buenas !!! Soy el encargado de la gran sala de recreativos GAME OF CODES.\
 	       \nMi nombre es Stark. Antes de empezar, necesito que introduzca algunos datos personales.\n");
 	
