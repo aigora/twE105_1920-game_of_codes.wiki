@@ -88,7 +88,7 @@ Debe seguir las instrucciones dadas.
 ![](https://github.com/aigora/twE105_1920-game_of_codes/blob/master/Images/Captura%20de%20pantalla%20(11).png)
 
 * # Funciones utilizadas
-En este programa se han implementado un gran número de fuciones, de las cuales se explicaran las mas importantes que son:
+En este programa se han implementado un gran número de funciones, de las cuales se explicaran las más importantes:
 
 ### 1. Presentación:
 
