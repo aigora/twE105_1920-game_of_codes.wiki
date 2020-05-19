@@ -77,8 +77,8 @@ En este juego debes de seleccionar al personaje que deseas y seguir las instrucc
 
 En este juego le saldrá un tema aleatorio, debe responder correctamente sino es así pierde.
 
-![](https://github.com/aigora/twE105_1920-game_of_codes/blob/master/Images/Captura%20de%20pantalla%20(8).png)
-![](https://github.com/aigora/twE105_1920-game_of_codes/blob/master/Images/Captura%20de%20pantalla%20(9).png)
+![](https://github.com/aigora/twE105_1920-game_of_codes/blob/master/Images/Captura%20de%20pantalla%20(12)Preguntados.png)
+![](https://github.com/aigora/twE105_1920-game_of_codes/blob/master/Images/Captura%20de%20pantalla%20(13)Preguntados_2.png)
 
 5. Buscaminas:
 
@@ -227,3 +227,55 @@ FILE *u;
 	int i, Num_Usuarios;
 	u = fopen ("Usuario.txt", "a");
 ```
+
+### "cuestiones.txt"
+En este fichero se encuentran las preguntas que se le realizaran al usuario en el juego de preguntados. En este juego tenemos 4 funciones así debido a que hay 4 temas (Ciencias, Deporte, Historia y Geografía).
+
+```
+	FILE *q;
+	
+	q = fopen ("Preguntados/P_Ciencia/cuestiones.txt", "r");
+	if (q==NULL){
+		printf ("No se ha podido abrir el archivo.\n");
+	}
+	
+	while (fscanf (q, " %[^\n]", preguntas[N]) != EOF)
+	N++;
+	fclose(q);
+```
+
+### "respuesta_correcta.txt"
+
+En este fichero se encuentran solamente las repuestas de las preguntas almacenadas en el anterior fichero.En este juego tenemos 4 funciones así debido a que hay 4 temas (Ciencias, Deporte, Historia y Geografía).
+
+```
+int N=0;
+	FILE *rc;
+	
+	rc = fopen ("Preguntados/P_Geografia/respuesta_correcta.txt", "r");
+	if (rc==NULL){
+		printf ("No se ha podido abrir el archivo.\n");
+	}
+	
+	while (fscanf (rc, "%c", &respuesta_correcta[N]) != EOF)
+	N++;
+	fclose(rc);
+```
+
+### "respuestas.txt"
+
+En este fichero se almacenan las opciones que tendrá el usuario como respuesta a la pregunta realizada, en este fichero solo se encuentran las 3 opciones que tendrá el usuario para contestar a la pregunta.
+
+```
+int N=0;
+	FILE *r;
+	
+	r = fopen("Preguntados/P_Deportes/respuestas.txt", "r");
+	if (r==NULL){
+		printf ("No se ha podido abrir el archivo.\n");
+	}
+	
+	while (fscanf (r, " %[^\n]", respuestas[N]) != EOF)
+	N++;
+	fclose(r);
+``` 
