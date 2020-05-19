@@ -128,7 +128,213 @@ La función `void presentacion()` introduce al encargado de la sala y permite qu
 	}
 ```
 
-2. Modo facil:
+### 2. Tres en Raya
+La siguiente función es la principal del juego:
+```
+int i,j,a,jug;
+	
+	do{
+	Intro_Primera(c);
+	
+	printf ("TRES EN RAYA!!!!\n\n");
+		
+	do{
+	printf ("Escoge una opcion (introduce el numero 1 o 2):\
+		    \n 1) Jugar contra la maquina.\
+			\n 2) Jugar con un amigo.\
+			\n 3) Salir del juego.\n");
+	scanf ("%i", &a);
+	
+	} while (a!=1 && a!=2 && a!=3);
+	
+	switch (a)
+	{
+		case 1:
+			i=0;
+	        do{
+	        	tablero (c);
+		
+	    	    if (i % 2 == 0) {
+			    jug=1;
+		    	    jugador (c,jug);
+	    	    }
+		
+		        else {
+	         		maquina (c);
+    		    }
+		
+         	    j = ganador (c);
+    	    	i++;
+	    	
+        	} while (i<=8 && j==2);
+	
+        	
+	        tablero (c);
+	
+	        if (j==0)
+	        {
+         		printf ("Enhorabuena!!! Has ganado.\n\n");
+         	}
+	        else if (j==1)
+	        {
+         		printf ("Lo siento, has perdido.\n\n");
+	        }
+	        else
+	        {
+	        	printf ("Has empatado.\n\n");
+	        }
+		break;
+			
+		case 2:
+			i=0;
+	        do{
+		        tablero (c);
+		
+		        if (i % 2 == 0) {
+				jug=1;
+		        	jugador (c,jug);
+		        }
+		
+		        else {
+				jug=2;
+		        	jugador (c,jug);
+		        }
+		
+	           	j = ganador (c);
+		        i++;
+		
+           	} while (i<=8 && j==2);
+	
+	        tablero (c);
+	
+	        if (j==0)
+	        {
+	        	printf ("Enhorabuena!!! Ha ganado el jugador 1.\n\n");
+	        }
+         	else if (j==1)
+         	{
+                printf ("Enhorabuena!!! Ha ganado el jugador 2.\n\n");
+	        }
+	        else
+	        {
+	        	printf ("Habeis empatado.\n\n");
+	        }
+	    break;
+	}
+	} while (a!=3);
+```
+La función `void casilla_ocupada(char c[3][3], char aux, char signo)` se encarga de ver si el usuario puede seleccionar la casilla pedida y si por el contrario ya está ocupada. Si no está ocupada, añade el signo anteriormente definido. El signo es "X" para el jugador 1 y "O" para el jugador 2.
+```
+int i,j,k;
+	
+	do{
+	  k=0;
+		switch (aux)
+		{
+			case '1':
+				i=0;
+				j=0;
+				if (c[i][j]=='X'||c[i][j]=='O'){
+					k=1;
+					printf ("La casilla esta ocupada, intentalo con otro numero: ");
+					fflush(stdin);
+					scanf ("%c", &aux);
+				}
+				break;
+				
+			case '2':
+				i=0;
+				j=1;
+				if (c[i][j]=='X'||c[i][j]=='O'){
+					k=1;
+					printf ("La casilla esta ocupada, intentalo con otro numero: ");
+					fflush(stdin);
+					scanf ("%c", &aux);
+				}
+				break;
+				
+			case '3':
+				i=0;
+				j=2;
+				if (c[i][j]=='X'||c[i][j]=='O'){
+					k=1;
+					printf ("La casilla esta ocupada, intentalo con otro numero: ");
+					fflush(stdin);
+					scanf ("%c", &aux);
+				}
+				break;
+				
+			case '4':
+				i=1;
+				j=0;
+				if (c[i][j]=='X'||c[i][j]=='O'){
+					k=1;
+					printf ("La casilla esta ocupada, intentalo con otro numero: ");
+					fflush(stdin);
+					scanf ("%c", &aux);
+				}
+				break;
+				
+			case '5':
+				i=1;
+				j=1;
+				if (c[i][j]=='X'||c[i][j]=='O'){
+					k=1;
+					printf ("La casilla esta ocupada, intentalo con otro numero: ");
+					fflush(stdin);
+					scanf ("%c", &aux);
+				}
+				break;
+				
+			case '6':
+				i=1;
+				j=2;
+				if (c[i][j]=='X'||c[i][j]=='O'){
+					k=1;
+					printf ("La casilla esta ocupada, intentalo con otro numero: ");
+					fflush(stdin);
+					scanf ("%c", &aux);
+				}
+				break;
+				
+			case '7':
+				i=2;
+				j=0;
+				if (c[i][j]=='X'||c[i][j]=='O'){
+					k=1;
+					printf ("La casilla esta ocupada, intentalo con otro numero: ");
+					fflush(stdin);
+					scanf ("%c", &aux);
+				}
+				break;
+				
+			case '8':
+				i=2;
+				j=1;
+				if (c[i][j]=='X'||c[i][j]=='O'){
+					k=1;
+					printf ("La casilla esta ocupada, intentalo con otro numero: ");
+					fflush(stdin);
+					scanf ("%c", &aux);
+				}
+				break;
+				
+			case '9':
+				i=2;
+				j=2;
+				if (c[i][j]=='X'||c[i][j]=='O'){
+					k=1;
+					printf ("La casilla esta ocupada, intentalo con otro numero: ");
+					fflush(stdin);
+					scanf ("%c", &aux);
+				}
+				break;
+		}
+	} while (k==1);
+	
+	c[i][j] = signo;
+```
+### 3. Modo fácil:
 La función `void modoFacil()` al ser seleccionada la opción modo facil en el buscaminas, se hace la llamada a esta función. lo que haces es un buscaminas de menor dificultad, anexo se coloca un pequeño segmento de esta función.
 
 ```
