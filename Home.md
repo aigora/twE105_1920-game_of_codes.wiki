@@ -223,7 +223,7 @@ int i,j,a,jug;
 	}
 	} while (a!=3);
 ```
-La función `void casilla_ocupada(char c[3][3], char aux, char signo)` se encarga de ver si el usuario puede seleccionar la casilla pedida y si por el contrario ya está ocupada. Si no está ocupada, añade el signo anteriormente definido. El signo es "X" para el jugador 1 y "O" para el jugador 2.
+La función `void casilla_ocupada(char c[3][3], char aux, char signo)` se encarga de ver si el usuario puede seleccionar la casilla pedida o si por el contrario ya está ocupada. Si no está ocupada, añade el signo anteriormente definido. El signo es "X" para el jugador 1 y "O" para el jugador 2.
 ```
 int i,j,k;
 	
@@ -333,6 +333,30 @@ int i,j,k;
 	} while (k==1);
 	
 	c[i][j] = signo;
+```
+El tablero es una matriz:
+```
+int i,j;
+	
+	for (i=0; i<3; i++)
+	{
+		for (j=0; j<3; j++)
+		{
+			if (j<2)
+			{
+				printf (" %c |", c[i][j]);
+			}
+			else
+			{
+				printf (" %c ", c[i][j]);
+			}
+		}
+		if (i<2)
+		{
+			printf ("\n-----------\n");
+		}
+	}
+	printf ("\n\n");
 ```
 ### 3. Modo fácil:
 La función `void modoFacil()` al ser seleccionada la opción modo facil en el buscaminas, se hace la llamada a esta función. lo que haces es un buscaminas de menor dificultad, anexo se coloca un pequeño segmento de esta función.
