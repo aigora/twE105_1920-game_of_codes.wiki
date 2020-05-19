@@ -246,7 +246,7 @@ En este fichero se encuentran las preguntas que se le realizaran al usuario en e
 
 ### "respuesta_correcta.txt"
 
-En este fichero se encuentran solamente las repuestas de las preguntas almacenadas en el anterior fichero.En este juego tenemos 4 funciones así debido a que hay 4 temas (Ciencias, Deporte, Historia y Geografía).
+En este fichero se encuentran solamente las repuestas correctas. En este juego tenemos 4 funciones debido a que hay 4 temas (Ciencias, Deporte, Historia y Geografía).
 
 ```
 int N=0;
@@ -260,6 +260,22 @@ int N=0;
 	while (fscanf (rc, "%c", &respuesta_correcta[N]) != EOF)
 	N++;
 	fclose(rc);
+```
+Se almacena el contenido en una cadena de caracteres y mediante un bucle "for" se van comparando las respuestas del usuario con la cadena.
+
+```
+for (i=0; i<Num; i++)
+	{
+		printf ("\n%s\n", preguntas[i]);
+		printf ("%s\n", respuestas[i]);
+		scanf (" %c", &respuesta);
+		
+		if (respuesta != respuesta_correcta[i])
+		{
+			printf ("Lo siento, has fallado...");
+			break;
+		}
+	}
 ```
 
 ### "respuestas.txt"
