@@ -441,7 +441,57 @@ La función `void modoFacil()` al ser seleccionada la opción modo facil en el b
     tablero[v5[0]][v5[1]] = 9;
     tablero[v6[0]][v6[1]] = 9;
 ```
-
+### 4. Preguntados
+El juego preguntados primero escoge un tema (ciencia, deportes, historia o geografía) aleatoriamente. Cuando fallas alguna pregunta o aciertas todas te da la opción de volver a jugar (pudiendo tocarte un tema diferente).
+```
+do{	
+	    srand(time(NULL));
+	    t = rand()%4;
+	
+    	if (t==0)
+    	P_Ciencia();
+	
+		else if(t==1)
+		P_Deportes();	
+	
+    	else if(t==2)
+    	P_Geografia();
+    	
+    	else
+    	P_Historia();
+    	
+    	printf ("\nTe gustaria volver a jugar (S/N)? Recuerda que te puede tocar un tema diferente.\n");
+    	scanf (" %c", &k);
+    }while (k=='s' || k=='S');
+```
+Las preguntas son tipo test, habiendo tres opciones. Las preguntas y respuestas están en un fichero (se explicará cómo son utilizados más adelante). Dichas preguntas y respuestas se almacenan en un vector de cadenas de caracteres y se muestran de una en una mediante un bucle "for":
+```
+int i,j;
+	char preguntas[Num][MaxNum_Caracteres];
+	char respuestas[Num][MaxNum_Caracteres];
+	char respuesta_correcta[Num];
+	char respuesta;
+	
+    ciencia_preguntas(preguntas);
+    ciencia_respuestas(respuestas);
+    ciencia_respuesta_correcta(respuesta_correcta);
+    
+	printf ("TEMA ESCOGIDO: CIENCIA\n");
+	
+	for (i=0; i<Num; i++)
+	{
+		printf ("\n%s\n", preguntas[i]);
+		printf ("%s\n", respuestas[i]);
+		scanf (" %c", &respuesta);
+		
+		if (respuesta != respuesta_correcta[i])
+		{
+			printf ("Lo siento, has fallado...");
+			break;
+		}
+	}
+	printf ("\nHas terminado. Espero que hayas acertado muchas!\n");
+```
 * # Ficheros
 
 En este programa solo se utilizó un fichero, el cual es:
