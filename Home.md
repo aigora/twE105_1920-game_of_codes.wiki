@@ -15,7 +15,7 @@ Una vez compilado e iniciado el programa, el usuario podrá observar un menú do
 ##     3.  Selección del juego:
 Dependiendo con que quiera recrearse , el usuario elige el tipo de juego.
 
-### Adivina el numero:
+### Adivina el número:
 
 Si es seleccionada esta opción, debe de seguir las instrucciones que le da el programa. Una vez finalizada la partida, el programa le dará la opción al usuario de volver a jugar o volver al menú principal.
 
