@@ -586,4 +586,5 @@ int N=0;
 * # Traza de ejecución
 
 A continuación, se presenta un vídeo tutorial que puede ayudar al jugador a entender el programa, si quiere jugar una partida rápida.
+
 [Traza_de_ejecucion](https://github.com/aigora/twE105_1920-game_of_codes/blob/master/traza_de_ejecucion_GOC.webm)
