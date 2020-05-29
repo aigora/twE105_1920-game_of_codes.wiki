@@ -583,3 +583,10 @@ int N=0;
 	N++;
 	fclose(r);
 ``` 
+* # Traza de ejecución
+```
+A continuación, se presenta un vídeo tutorial que puede ayudar al jugador a entender el programa, si quiere jugar una partida rápida.
+
+
+
+```
