@@ -586,4 +586,4 @@ int N=0;
 * # Traza de ejecución
 
 A continuación, se presenta un vídeo tutorial que puede ayudar al jugador a entender el programa, si quiere jugar una partida rápida.
-[https://drive.google.com/open?id=159tz_dfG5KKrbhPyjgSmhPXHnpvNYHqe](full-URL-of-wiki-page)
+[https://drive.google.com/open?id=159tz_dfG5KKrbhPyjgSmhPXHnpvNYHqe]
